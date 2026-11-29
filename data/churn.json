@@ -1,0 +1,343 @@
+{
+  "days": 7,
+  "repos": [
+    {
+      "repo": "content-crm",
+      "commits": 104,
+      "ai_commits": 71,
+      "ai_share": 0.683,
+      "agents": {
+        "claude": 57,
+        "cursor": 14
+      },
+      "fix_commits": 20,
+      "ai_followed_by_fix": 45,
+      "fix_follow_rate": 0.634,
+      "median_hours_to_fix": 13.3,
+      "examples": [
+        {
+          "ai": "fd71907",
+          "ai_subject": "content CRM across eight social platforms",
+          "fix": "a6a867e",
+          "fix_subject": "Fix logo fallback missing a pre-hydration image error",
+          "hours_later": 1.0
+        },
+        {
+          "ai": "10dfd8f",
+          "ai_subject": "Mobile capture flow, responsive pass, and a workable cron cadence",
+          "fix": "1e51913",
+          "fix_subject": "Fix navigation cost, mobile breakage and the type scale",
+          "hours_later": 3.5
+        },
+        {
+          "ai": "a6a867e",
+          "ai_subject": "Fix logo fallback missing a pre-hydration image error",
+          "fix": "1e51913",
+          "fix_subject": "Fix navigation cost, mobile breakage and the type scale",
+          "hours_later": 3.5
+        },
+        {
+          "ai": "c1101cd",
+          "ai_subject": "Add the Titles feature, verify the embed resolver, clear the lint",
+          "fix": "1e51913",
+          "fix_subject": "Fix navigation cost, mobile breakage and the type scale",
+          "hours_later": 3.2
+        },
+        {
+          "ai": "ccd2a5e",
+          "ai_subject": "Add HANDOFF.md with the exact remaining steps",
+          "fix": "1e51913",
+          "fix_subject": "Fix navigation cost, mobile breakage and the type scale",
+          "hours_later": 3.1
+        },
+        {
+          "ai": "6f78b98",
+          "ai_subject": "Mark the schema and auth URLs done in the handoff",
+          "fix": "1e51913",
+          "fix_subject": "Fix navigation cost, mobile breakage and the type scale",
+          "hours_later": 2.7
+        },
+        {
+          "ai": "0050e9f",
+          "ai_subject": "Add password sign-in, keep magic link as the fallback",
+          "fix": "1e51913",
+          "fix_subject": "Fix navigation cost, mobile breakage and the type scale",
+          "hours_later": 2.6
+        },
+        {
+          "ai": "25960b8",
+          "ai_subject": "Record how this project actually deploys",
+          "fix": "1e51913",
+          "fix_subject": "Fix navigation cost, mobile breakage and the type scale",
+          "hours_later": 2.4
+        },
+        {
+          "ai": "c54ccec",
+          "ai_subject": "Remove the Vercel git connection from the deploy notes",
+          "fix": "1e51913",
+          "fix_subject": "Fix navigation cost, mobile breakage and the type scale",
+          "hours_later": 2.4
+        },
+        {
+          "ai": "220b36c",
+          "ai_subject": "Expose the CRM to Claude as an MCP server",
+          "fix": "1e51913",
+          "fix_subject": "Fix navigation cost, mobile breakage and the type scale",
+          "hours_later": 2.0
+        }
+      ]
+    },
+    {
+      "repo": "pulse-engine",
+      "commits": 100,
+      "ai_commits": 97,
+      "ai_share": 0.97,
+      "agents": {
+        "claude": 96,
+        "cursor": 1
+      },
+      "fix_commits": 11,
+      "ai_followed_by_fix": 29,
+      "fix_follow_rate": 0.299,
+      "median_hours_to_fix": 0.6,
+      "examples": [
+        {
+          "ai": "fb1b797",
+          "ai_subject": "pulse: viral intelligence engine",
+          "fix": "e5cd094",
+          "fix_subject": "QA pass: fix deadlock, lock contention, relevance leak; add leads/CRM/auto-mode",
+          "hours_later": 0.8
+        },
+        {
+          "ai": "b0470ce",
+          "ai_subject": "GUIDE.md + MCP server + mentor + exemplar finder + expanded idea engine",
+          "fix": "e5cd094",
+          "fix_subject": "QA pass: fix deadlock, lock contention, relevance leak; add leads/CRM/auto-mode",
+          "hours_later": 0.6
+        },
+        {
+          "ai": "ed97074",
+          "ai_subject": "Web app: sidebar UI, live progress with %/ETA, interactive map, Meta palette",
+          "fix": "ecf7c46",
+          "fix_subject": "Fix mutex copy in job snapshots (go vet)",
+          "hours_later": 0.0
+        },
+        {
+          "ai": "353c79f",
+          "ai_subject": "Evidence engine: nothing is claimed that was not checked",
+          "fix": "04e7d3f",
+          "fix_subject": "Fix: leads columns never reached an existing database",
+          "hours_later": 6.2
+        },
+        {
+          "ai": "55e5887",
+          "ai_subject": "Restructure into /engine /backend /webapp /landing /shared",
+          "fix": "d8e1915",
+          "fix_subject": "Stage 2 slice 5: the Reddit collector onto MongoDB \u2014 and a real bug in 2a",
+          "hours_later": 13.5
+        },
+        {
+          "ai": "1718673",
+          "ai_subject": "Declare the Mongo data indexes, with uniqueness that means per-customer",
+          "fix": "d8e1915",
+          "fix_subject": "Stage 2 slice 5: the Reddit collector onto MongoDB \u2014 and a real bug in 2a",
+          "hours_later": 3.7
+        },
+        {
+          "ai": "f80c9ac",
+          "ai_subject": "Vault: the stage 2 resume point, and the pattern the conversion follows",
+          "fix": "b0d2bf5",
+          "fix_subject": "Vault: slice 5, and rule 12 \u2014 the bug I shipped in 2a",
+          "hours_later": 0.7
+        },
+        {
+          "ai": "70863f4",
+          "ai_subject": "Stage 2 slice 2: articles and news_phrases onto MongoDB",
+          "fix": "d8e1915",
+          "fix_subject": "Stage 2 slice 5: the Reddit collector onto MongoDB \u2014 and a real bug in 2a",
+          "hours_later": 0.5
+        },
+        {
+          "ai": "e980ef7",
+          "ai_subject": "Vault: slice 2 done, and an eighth conversion rule learned the hard way",
+          "fix": "b0d2bf5",
+          "fix_subject": "Vault: slice 5, and rule 12 \u2014 the bug I shipped in 2a",
+          "hours_later": 0.5
+        },
+        {
+          "ai": "ced370f",
+          "ai_subject": "Vault: slice 3, and two more rules that cost real correctness",
+          "fix": "b0d2bf5",
+          "fix_subject": "Vault: slice 5, and rule 12 \u2014 the bug I shipped in 2a",
+          "hours_later": 0.3
+        }
+      ]
+    },
+    {
+      "repo": "raes",
+      "commits": 29,
+      "ai_commits": 27,
+      "ai_share": 0.931,
+      "agents": {
+        "cursor": 27
+      },
+      "fix_commits": 6,
+      "ai_followed_by_fix": 16,
+      "fix_follow_rate": 0.593,
+      "median_hours_to_fix": 0.6,
+      "examples": [
+        {
+          "ai": "390905d",
+          "ai_subject": "Raes: pantry PWA + Fastify API, Vercel monorepo config",
+          "fix": "3101ab3",
+          "fix_subject": "Fix Tonight push cron request typing for Fastify.",
+          "hours_later": 0.4
+        },
+        {
+          "ai": "b3771a0",
+          "ai_subject": "api: reset Mongo connect promise after each attempt",
+          "fix": "3101ab3",
+          "fix_subject": "Fix Tonight push cron request typing for Fastify.",
+          "hours_later": 0.3
+        },
+        {
+          "ai": "bf06d68",
+          "ai_subject": "Switch AI to Mistral and enable VAPID web push.",
+          "fix": "3101ab3",
+          "fix_subject": "Fix Tonight push cron request typing for Fastify.",
+          "hours_later": 0.0
+        },
+        {
+          "ai": "3101ab3",
+          "ai_subject": "Fix Tonight push cron request typing for Fastify.",
+          "fix": "d682281",
+          "fix_subject": "Fix live matching, Mistral free models, and redesign the mobile UI.",
+          "hours_later": 1.8
+        },
+        {
+          "ai": "d682281",
+          "ai_subject": "Fix live matching, Mistral free models, and redesign the mobile UI.",
+          "fix": "a03d279",
+          "fix_subject": "Fix pantry taps stocking two ingredients at once.",
+          "hours_later": 1.3
+        },
+        {
+          "ai": "144cf7f",
+          "ai_subject": "Make pantry taps feel instant with optimistic updates.",
+          "fix": "a03d279",
+          "fix_subject": "Fix pantry taps stocking two ingredients at once.",
+          "hours_later": 1.1
+        },
+        {
+          "ai": "295b42b",
+          "ai_subject": "Simplify pantry: foggy picks vs brown in-stock, no duplicates.",
+          "fix": "a03d279",
+          "fix_subject": "Fix pantry taps stocking two ingredients at once.",
+          "hours_later": 0.8
+        },
+        {
+          "ai": "58c08aa",
+          "ai_subject": "Redesign pantry with categories, compact chips, and AI/manual add.",
+          "fix": "a03d279",
+          "fix_subject": "Fix pantry taps stocking two ingredients at once.",
+          "hours_later": 0.6
+        },
+        {
+          "ai": "e18100b",
+          "ai_subject": "Keep Choose to a short row of 4 via Usual and categories.",
+          "fix": "a03d279",
+          "fix_subject": "Fix pantry taps stocking two ingredients at once.",
+          "hours_later": 0.5
+        },
+        {
+          "ai": "35995df",
+          "ai_subject": "Show six usual pantry staples: tomato, milk, carrot, eggs, onion, cheese.",
+          "fix": "a03d279",
+          "fix_subject": "Fix pantry taps stocking two ingredients at once.",
+          "hours_later": 0.3
+        }
+      ]
+    },
+    {
+      "repo": "x-pattern-engine",
+      "commits": 12,
+      "ai_commits": 12,
+      "ai_share": 1.0,
+      "agents": {
+        "claude": 12
+      },
+      "fix_commits": 1,
+      "ai_followed_by_fix": 5,
+      "fix_follow_rate": 0.417,
+      "median_hours_to_fix": 5.1,
+      "examples": [
+        {
+          "ai": "4138114",
+          "ai_subject": "X-PATTERN-ENGINE v1.0 \u2014 deterministic X growth engine",
+          "fix": "deabb05",
+          "fix_subject": "Fix: v1 databases 500'd on every write \u2014 add a real migration",
+          "hours_later": 5.2
+        },
+        {
+          "ai": "3d24c8a",
+          "ai_subject": "Upgrade to Next 16.3.1 \u2014 Vercel blocks 15.1.6 as vulnerable",
+          "fix": "deabb05",
+          "fix_subject": "Fix: v1 databases 500'd on every write \u2014 add a real migration",
+          "hours_later": 5.2
+        },
+        {
+          "ai": "65c686e",
+          "ai_subject": "Bundle schema as a TS constant \u2014 serverless builds do not ship source files",
+          "fix": "deabb05",
+          "fix_subject": "Fix: v1 databases 500'd on every write \u2014 add a real migration",
+          "hours_later": 5.1
+        },
+        {
+          "ai": "0db238b",
+          "ai_subject": "Match action verbs by stem + inflection so receipts fire on 'cutting', 'hit'",
+          "fix": "deabb05",
+          "fix_subject": "Fix: v1 databases 500'd on every write \u2014 add a real migration",
+          "hours_later": 4.9
+        },
+        {
+          "ai": "5747f16",
+          "ai_subject": "Turn the single-user tool into a multi-tenant SaaS",
+          "fix": "deabb05",
+          "fix_subject": "Fix: v1 databases 500'd on every write \u2014 add a real migration",
+          "hours_later": 0.2
+        }
+      ]
+    },
+    {
+      "repo": "unihelp",
+      "commits": 5,
+      "ai_commits": 5,
+      "ai_share": 1.0,
+      "agents": {
+        "claude": 2,
+        "cursor": 3
+      },
+      "fix_commits": 0,
+      "ai_followed_by_fix": 0,
+      "fix_follow_rate": 0.0,
+      "median_hours_to_fix": null,
+      "examples": []
+    },
+    {
+      "repo": "hover-app-ios",
+      "commits": 6,
+      "ai_commits": 6,
+      "ai_share": 1.0,
+      "agents": {
+        "claude": 6
+      },
+      "fix_commits": 0,
+      "ai_followed_by_fix": 0,
+      "fix_follow_rate": 0.0,
+      "median_hours_to_fix": null,
+      "examples": []
+    }
+  ],
+  "total_ai": 218,
+  "total_followed": 95
+}
