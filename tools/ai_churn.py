@@ -75,7 +75,7 @@ def load(repo: Path) -> list[Commit]:
         sha, when, subject, body, files = chunk.split("\x1f", 4)
         commits.append(Commit(
             sha=sha[:7],
-            when=datetime.fromisoformat(when),
+            when=datetime.fromisoformat(when.replace("Z", "+00:00")),  # 3.10 has no "Z"
             subject=subject.strip(),
             body=body,
             files=[f for f in files.strip().splitlines() if f],
