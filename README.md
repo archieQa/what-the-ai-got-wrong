@@ -16,6 +16,15 @@
 
 I build almost everything AI-first. That makes me fast, and it makes **reviewing AI output** the most important skill I have. This repo is that skill, written down: real diffs from real systems (a multi-tenant Go backend, a Next.js CRM with an MCP server, a React PWA), not toy examples.
 
+## Run it on your repo
+
+```bash
+pipx install git+https://github.com/archieQa/what-the-ai-got-wrong
+cd your-repo && ai-churn          # options: --days 14 · --json · --repo PATH (repeatable)
+```
+
+Then print the **[one-page review checklist (PDF)](assets/checklist.pdf)** and run it on the next AI-written diff.
+
 ---
 
 ## The 10 cases
@@ -59,28 +68,31 @@ flowchart LR
 Measures how much AI-written code survives contact with reality, on any git repo.
 
 ```bash
-python tools/ai_churn.py ~/code/repo-a ~/code/repo-b --days 7 --json data/churn.json
+ai-churn --repo ~/code/repo-a --repo ~/code/repo-b --days 7 --json data/churn.json
 ```
 ```
 repo                   commits    AI   AI %  fixed ≤7d   rate
-content-crm             104    71    68%         45    63%
+content-crm                104    71    68%         45    63%
 pulse-engine               100    97    97%         29    30%
 raes                        29    27    93%         16    59%
 x-pattern-engine            12    12   100%          5    42%
+unihelp                      5     5   100%          0     0%
+hover-app-ios                6     6   100%          0     0%
 TOTAL                      256   218                95    44%
 ```
 - Detects AI commits from `Co-Authored-By` trailers (Claude, Cursor, Copilot, Codex, Devin, Gemini, Aider).
 - A "fix-follow" = a later commit whose subject says fix/bug/revert/crash… touching a file the AI commit touched, within N days.
 - **Honest limits:** it over-counts (the fix may target older code in that file) and under-counts (silent fixes). It's a smoke detector, not a verdict. Pulse's lower rate is the effect of strict tests + CI catching bugs *before* commit (cases 01–05).
-- Stdlib only. Tested against throwaway git repos built in the tests (`pytest`).
+- Stdlib only, Python 3.10+. Tested against throwaway git repos built in the tests (`pytest`).
 
 ## Repo layout
 ```
 cases/        10 write-ups, one per bug
-tools/        ai_churn.py: the measurement
-tests/        builds fake git histories, checks the counts
+tools/        ai_churn.py: the measurement (installed as `ai-churn`)
+              checklist_pdf.py: CHECKLIST.md → assets/checklist.pdf
+tests/        builds fake git histories, checks the counts and the CLI
 data/         churn.json: the raw numbers behind the chart
-assets/       chart
+assets/       chart + printable checklist
 CHECKLIST.md  the review checklist
 ```
 

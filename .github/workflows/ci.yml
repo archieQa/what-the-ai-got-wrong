@@ -1,11 +1,32 @@
 name: ci
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   test:
+    name: test (py${{ matrix.python }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the install check runs ai-churn on this repo's own history
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
+        with:
+          python-version: ${{ matrix.python }}
       - run: pip install pytest
       - run: pytest -q
+      - name: install like a stranger would, then run it
+        run: |
+          pip install .
+          ai-churn --days 7
+          ai-churn --json | python -c "import json,sys; d=json.load(sys.stdin); assert d['repos'][0]['commits'] > 0"
