@@ -14,7 +14,10 @@ in the same file) and under-counts (silent fixes with no "fix" in the
 message). Both are stated in the report.
 
 Usage:
-    python tools/ai_churn.py <repo> [<repo> ...] [--days 7] [--json out.json]
+    ai-churn                          # the current repo, 7-day window
+    ai-churn --repo ~/code/a --repo ~/code/b --days 14
+    ai-churn --json                   # machine-readable, to stdout
+    ai-churn ~/code/a --json out.json # or to a file
 Stdlib only.
 """
 from __future__ import annotations
@@ -113,14 +116,25 @@ def analyse(repo: Path, days: int) -> dict:
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("repos", nargs="+", type=Path)
-    ap.add_argument("--days", type=int, default=7)
-    ap.add_argument("--json", type=Path)
+    ap.add_argument("repos", nargs="*", type=Path, help="git repositories (default: .)")
+    ap.add_argument("--repo", action="append", type=Path, default=[], help="same, repeatable")
+    ap.add_argument("--days", type=int, default=7, help="fix-follow window (default 7)")
+    ap.add_argument("--json", nargs="?", const="-", metavar="FILE",
+                    help="write JSON to FILE, or to stdout when no FILE is given")
     a = ap.parse_args(argv)
+    repos = [*a.repos, *a.repo] or [Path(".")]
+    for r in repos:
+        if subprocess.run(["git", "-C", str(r), "rev-parse", "--git-dir"],
+                          capture_output=True).returncode:
+            ap.error(f"not a git repository: {r}")
 
-    rows = [analyse(r, a.days) for r in a.repos]
+    rows = [analyse(r.resolve(), a.days) for r in repos]
     tot_ai = sum(r["ai_commits"] for r in rows)
     tot_f = sum(r["ai_followed_by_fix"] for r in rows)
+    report = {"days": a.days, "repos": rows, "total_ai": tot_ai, "total_followed": tot_f}
+    if a.json == "-":
+        print(json.dumps(report, indent=2))
+        return 0
     print(f"{'repo':22}{'commits':>8}{'AI':>6}{'AI %':>7}{'fixed ≤' + str(a.days) + 'd':>11}{'rate':>7}")
     for r in rows:
         print(f"{r['repo']:22}{r['commits']:>8}{r['ai_commits']:>6}{r['ai_share']:>7.0%}"
@@ -128,9 +142,12 @@ def main(argv: list[str]) -> int:
     if tot_ai:
         print(f"{'TOTAL':22}{sum(r['commits'] for r in rows):>8}{tot_ai:>6}{'':>7}{tot_f:>11}{tot_f / tot_ai:>7.0%}")
     if a.json:
-        a.json.write_text(json.dumps({"days": a.days, "repos": rows,
-                                      "total_ai": tot_ai, "total_followed": tot_f}, indent=2))
+        Path(a.json).write_text(json.dumps(report, indent=2))
     return 0
+
+
+def cli() -> None:
+    sys.exit(main(sys.argv[1:]))
 
 
 if __name__ == "__main__":

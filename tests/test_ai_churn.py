@@ -52,3 +52,32 @@ def test_agent_detection():
     c = ai_churn.Commit("x", None, "s", "msg\n\nCo-authored-by: Cursor <cursoragent@cursor.com>")
     assert c.agent == "cursor"
     assert ai_churn.Commit("x", None, "s", "plain").agent is None
+
+
+def test_cli_table_defaults_to_current_repo(tmp_path, monkeypatch, capsys):
+    r = make(tmp_path)
+    commit(r, "a.py", "1", "Add feature" + CLAUDE, "2026-01-01T10:00:00")
+    commit(r, "a.py", "2", "Fix crash", "2026-01-01T15:00:00")
+    monkeypatch.chdir(r)
+    assert ai_churn.main([]) == 0
+    out = capsys.readouterr().out.splitlines()
+    assert out[0].split()[:3] == ["repo", "commits", "AI"]
+    assert out[1].split() == ["repo", "2", "1", "50%", "1", "100%"]
+
+
+def test_cli_json_to_stdout_and_file(tmp_path, capsys):
+    import json
+    r = make(tmp_path)
+    commit(r, "a.py", "1", "Add feature" + CLAUDE, "2026-01-01T10:00:00")
+    assert ai_churn.main(["--repo", str(r), "--json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["total_ai"] == 1 and data["repos"][0]["agents"] == {"claude": 1}
+    out = tmp_path / "out.json"
+    ai_churn.main([str(r), "--days", "3", "--json", str(out)])
+    assert json.loads(out.read_text())["days"] == 3
+
+
+def test_cli_rejects_a_folder_that_is_not_a_repo(tmp_path):
+    import pytest
+    with pytest.raises(SystemExit):
+        ai_churn.main(["--repo", str(tmp_path)])

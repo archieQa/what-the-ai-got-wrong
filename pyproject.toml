@@ -1,0 +1,26 @@
+[project]
+name = "ai-churn"
+version = "0.2.0"
+description = "How often does AI-written code need fixing? Fix-follow rate for AI-co-authored commits in any git repo."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Luars Qamo" }]
+dependencies = []  # stdlib only
+
+[project.scripts]
+ai-churn = "ai_churn:cli"
+
+[project.urls]
+Source = "https://github.com/archieQa/what-the-ai-got-wrong"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = { "" = "tools" }
+py-modules = ["ai_churn"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
